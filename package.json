@@ -1,0 +1,8 @@
+{"name":"upstair","version":"1.0.0","description":"Upstair Office","author":"Hoang","main":"main.js","private":true,
+"scripts":{"start":"electron .","dist":"electron-builder --win --publish never"},
+"dependencies":{"hot-formula-parser":"^4.0.0","html-to-docx":"^1.8.0","mammoth":"^1.8.0","xlsx":"https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"},
+"devDependencies":{"electron":"^38.0.0","electron-builder":"^26.0.0"},
+"build":{"appId":"vn.upstair.office","productName":"Upstair","files":["main.js","preload.js","ui/**"],
+"win":{"target":"nsis"},
+"nsis":{"oneClick":false,"perMachine":false,"allowToChangeInstallationDirectory":true,"createDesktopShortcut":"always","artifactName":"Upstair_Setup.exe","include":"build/installer.nsh"},
+"fileAssociations":[{"ext":"vhs","name":"Upstair"},{"ext":"docx","name":"Upstair Word"},{"ext":"xlsx","name":"Upstair Excel"},{"ext":"upnote","name":"Upstair OneNote"}]}}

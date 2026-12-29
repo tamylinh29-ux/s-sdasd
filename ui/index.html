@@ -1,0 +1,19 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'unsafe-eval'">
+<title>Upstair</title><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#17132b;color:#eee;font:14px "Segoe UI",sans-serif}
+nav,#ribbon,#find,footer{display:flex;gap:6px;padding:6px 10px;flex-wrap:wrap;align-items:center}
+#ribbon{background:#241d45;border-bottom:2px solid #00e5ff}
+button,select,input{font:inherit;background:#30285a;color:#fff;border:1px solid #51468a;border-radius:3px;padding:4px 9px}
+button:hover,.on{border-color:#ff2bd6}[hidden]{display:none!important}
+main{flex:1;overflow:auto;padding:16px}
+.page{background:#fff;color:#000;width:794px;min-height:1123px;margin:auto;padding:72px;outline:0}
+.page img{max-width:100%}td{border:1px solid #999;min-width:80px;padding:0}
+table{border-collapse:collapse;background:#fff;color:#000}td input{background:#fff;color:#000;border:0;width:100%}th{background:#ddd;padding:2px 8px}
+@media print{nav,#ribbon,#find,footer{display:none!important}body{height:auto;display:block;background:#fff}main{overflow:visible;padding:0}.page{width:auto;padding:0}}
+</style></head><body>
+<nav id="tabs"></nav><div id="ribbon"></div>
+<div id="find" hidden><input id="q" placeholder="Tìm"><input id="r" placeholder="Thay bằng"><button id="next">Tìm tiếp</button><button id="rep">Thay thế</button></div>
+<main id="main"></main><footer id="status"></footer>
+<script src="../node_modules/hot-formula-parser/dist/formula-parser.min.js"></script><script src="app.js"></script>
+</body></html>

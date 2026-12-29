@@ -1,0 +1,27 @@
+name: Build Upstair
+on:
+  push:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Upstair_Setup
+          path: dist/Upstair_Setup.exe
+          if-no-files-found: error
+      - if: github.event_name == 'release'
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/Upstair_Setup.exe --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
